@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARIA 2027 Gold Guardian</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b10;color:#eee;font-family:Arial,sans-serif}
+header{padding:22px;background:#111722;border-bottom:1px solid #b99a45}
+h1{color:#d8b65b;margin:0}
+main{padding:20px;max-width:1000px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:#151c27;border:1px solid #343b46;border-radius:12px;padding:20px}
+.gold{color:#d8b65b}
+.status{color:#49d49a;font-weight:bold}
+button{background:#d8b65b;color:#111;border:0;border-radius:8px;padding:12px 18px;font-weight:bold;margin:5px;cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#49d49a}
+</style>
+</head>
+<body>
+<header>
+<h1>ARIA 2027</h1>
+<p class="gold">GOLD GUARDIAN • AI TRADING SYSTEM</p>
+</header>
+<main>
+<div class="grid">
+<section class="card">
+<h3 class="gold">MARKET OVERVIEW</h3>
+<h2>XAUUSD</h2>
+<p>Gold Price: --.--</p>
+<p>AI Signal: WAIT</p>
+</section>
+<section class="card">
+<h3 class="gold">TRADING STATUS</h3>
+<p class="status">DISABLED</p>
+<p>User approval required</p>
+</section>
+<section class="card">
+<h3 class="gold">RISK GUARDIAN</h3>
+<p class="status">ACTIVE</p>
+<p>Trade Authorization: OFF</p>
+</section>
+<section class="card">
+<h3 class="gold">BACKEND CONNECTION</h3>
+<p id="connection">Checking...</p>
+<button onclick="checkBackend()">CHECK SYSTEM</button>
+</section>
+</div>
+<section class="card" style="margin-top:18px">
+<h3 class="gold">ARIA SYSTEM RESPONSE</h3>
+<pre id="response">Waiting for backend...</pre>
+</section>
+</main>
+<script>
+const API = "https://turbo-enigma-gxwpq9x6wwvv3w5jx-8000.app.github.dev";
+async function checkBackend(){
+ const status=document.getElementById('connection');
+ const response=document.getElementById('response');
+ status.textContent='Connecting...';
+ try{
+  const result=await fetch(API+'/');
+  if(!result.ok) throw new Error('HTTP '+result.status);
+  const data=await result.json();
+  status.textContent='CONNECTED';
+  status.className='status';
+  response.textContent=JSON.stringify(data,null,2);
+ }catch(error){
+  status.textContent='NOT CONNECTED';
+  status.className='';
+  response.textContent=error.message;
+ }
+}
+checkBackend();
+</script>
+</body>
+</html>

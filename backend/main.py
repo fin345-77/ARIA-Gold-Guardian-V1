@@ -1,10 +1,18 @@
-
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from risk_guard import evaluate_risk
 
 app = FastAPI(
     title="ARIA Gold Guardian",
-    version="0.6.0"
+    version="0.7.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["*"],
 )
 
 
@@ -12,7 +20,7 @@ app = FastAPI(
 def health_check():
     return {
         "system": "ARIA Gold Guardian",
-        "status": "Backend foundation",
+        "status": "Backend connected",
         "trading_enabled": False
     }
 
