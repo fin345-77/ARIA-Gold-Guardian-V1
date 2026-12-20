@@ -2,9 +2,9 @@ from decimal import Decimal, InvalidOperation
 
 RISK_PER_TRADE = Decimal("0.005")
 DAILY_LOSS_LIMIT = Decimal("5")
-MAX_OPEN_POSITIONS = 10
+MAX_OPEN_POSITIONS = 1
 MIN_BATCH_POSITIONS = 1
-MAX_BATCH_POSITIONS = 3
+MAX_BATCH_POSITIONS = 1
 
 
 def evaluate_risk(
@@ -53,7 +53,7 @@ def evaluate_risk(
     if type(entry_batch_positions) is not int:
         errors.append("Invalid entry batch count")
     elif not MIN_BATCH_POSITIONS <= entry_batch_positions <= MAX_BATCH_POSITIONS:
-        errors.append("Entry batch must contain 1 to 3 positions")
+        errors.append("Entry batch must contain exactly 1 position")
 
     if balance > 0 and risk > balance * RISK_PER_TRADE:
         errors.append("Trade risk exceeds the 0.5% limit")
@@ -68,7 +68,7 @@ def evaluate_risk(
         and MIN_BATCH_POSITIONS <= entry_batch_positions <= MAX_BATCH_POSITIONS
         and open_positions + entry_batch_positions > MAX_OPEN_POSITIONS
     ):
-        errors.append("Maximum of 10 open positions would be exceeded")
+        errors.append("Only one open position is allowed")
 
     if errors:
         return {
