@@ -1,77 +1,24 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ARIA 2027 Gold Guardian</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#080b10;color:#eee;font-family:Arial,sans-serif}
-header{padding:22px;background:#111722;border-bottom:1px solid #b99a45}
-h1{color:#d8b65b;margin:0}
-main{padding:20px;max-width:1000px;margin:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card{background:#151c27;border:1px solid #343b46;border-radius:12px;padding:20px}
-.gold{color:#d8b65b}
-.status{color:#49d49a;font-weight:bold}
-button{background:#d8b65b;color:#111;border:0;border-radius:8px;padding:12px 18px;font-weight:bold;margin:5px;cursor:pointer}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#49d49a}
-</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b10">
+<title>ARIA 2027 • Gold Guardian</title>
+<link rel="stylesheet" href="assets/dashboard.css">
 </head>
 <body>
-<header>
-<h1>ARIA 2027</h1>
-<p class="gold">GOLD GUARDIAN • AI TRADING SYSTEM</p>
-</header>
-<main>
+<header class="topbar"><div class="brand"><div class="logo">A</div><div><h1>ARIA 2027</h1><small>GOLD GUARDIAN</small></div></div><div class="top-status"><i class="dot" id="connectionDot"></i><span id="connectionText">BACKEND NOT CONNECTED</span></div></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow">AI-ASSISTED XAUUSD • INTRADAY</div><h2>Trading Intelligence Dashboard</h2><p>Market context. Structured signals. Human-controlled execution.</p></div><span class="pill">● LIVE TRADING DISABLED</span></section>
 <div class="grid">
-<section class="card">
-<h3 class="gold">MARKET OVERVIEW</h3>
-<h2>XAUUSD</h2>
-<p>Gold Price: --.--</p>
-<p>AI Signal: WAIT</p>
-</section>
-<section class="card">
-<h3 class="gold">TRADING STATUS</h3>
-<p class="status">DISABLED</p>
-<p>User approval required</p>
-</section>
-<section class="card">
-<h3 class="gold">RISK GUARDIAN</h3>
-<p class="status">ACTIVE</p>
-<p>Trade Authorization: OFF</p>
-</section>
-<section class="card">
-<h3 class="gold">BACKEND CONNECTION</h3>
-<p id="connection">Checking...</p>
-<button onclick="checkBackend()">CHECK SYSTEM</button>
-</section>
-</div>
-<section class="card" style="margin-top:18px">
-<h3 class="gold">ARIA SYSTEM RESPONSE</h3>
-<pre id="response">Waiting for backend...</pre>
-</section>
-</main>
-<script>
-const API = "https://turbo-enigma-gxwpq9x6wwvv3w5jx-8000.app.github.dev";
-async function checkBackend(){
- const status=document.getElementById('connection');
- const response=document.getElementById('response');
- status.textContent='Connecting...';
- try{
-  const result=await fetch(API+'/');
-  if(!result.ok) throw new Error('HTTP '+result.status);
-  const data=await result.json();
-  status.textContent='CONNECTED';
-  status.className='status';
-  response.textContent=JSON.stringify(data,null,2);
- }catch(error){
-  status.textContent='NOT CONNECTED';
-  status.className='';
-  response.textContent=error.message;
- }
-}
-checkBackend();
-</script>
-</body>
-</html>
+<section class="card metric"><div class="eyebrow">INSTRUMENT</div><div class="value">XAUUSD</div><div class="muted small">Gold / US Dollar</div></section>
+<section class="card metric"><div class="eyebrow">REFERENCE PRICE</div><div class="value" id="price">--.--</div><div class="muted small" id="marketMove">No market feed connected</div></section>
+<section class="card metric"><div class="eyebrow">AI SIGNAL</div><div class="value gold" id="signal">WAIT</div><div class="muted small" id="signalNote">Awaiting validated market data</div></section>
+<section class="card metric"><div class="eyebrow">RISK PER TRADE</div><div class="value">0.5%</div><div class="muted small">Risk Guardian rule</div></section>
+<section class="card wide"><div class="card-head"><h3>01 / MARKET ANALYSIS</h3><span class="tag">ICT • SMC</span></div><div class="controls"><select id="timeframe" class="btn" aria-label="Timeframe"><option>H4</option><option>H1</option><option selected>M15</option><option>M5</option></select><button class="btn" id="demoBtn">LOAD DEMO DATA</button><button class="btn primary" id="analyzeBtn">RUN AI ANALYSIS</button></div><div class="analysis-list" style="margin-top:14px"><div class="data-box"><span>Market Structure</span><strong id="structure">Waiting for data</strong></div><div class="data-box"><span>BOS</span><strong id="bos">Waiting for data</strong></div><div class="data-box"><span>CHOCH</span><strong id="choch">Waiting for data</strong></div><div class="data-box"><span>Liquidity</span><strong id="liquidity">Waiting for data</strong></div><div class="data-box"><span>Fair Value Gap</span><strong id="fvg">Waiting for data</strong></div><div class="data-box"><span>Confluence</span><strong id="confluence">Waiting for data</strong></div></div><p class="muted small" id="analysisMessage">Connect your backend or load demo candles to begin.</p></section>
+<section class="card side"><div class="card-head"><h3>02 / SIGNAL CENTER</h3><span class="tag">HUMAN REVIEW</span></div><div class="signal"><strong id="signal">WAIT</strong><p>NO TRADE AUTHORIZATION</p></div><div class="robot-state"><span class="muted">Signal mode</span><b>Wait for confirmation</b></div><div class="robot-state"><span class="muted">Decision</span><b class="gold">Human approval</b></div><div class="robot-state"><span class="muted">Execution</span><span class="tag off">LOCKED</span></div><p class="warning">Analysis output is informational and does not guarantee a profitable trade.</p></section>
+<section class="card side"><div class="card-head"><h3>03 / EA ROBOT</h3><span class="tag off">DISABLED</span></div><div class="robot-state"><span>Robot status</span><b class="negative">STOPPED</b></div><div class="robot-state"><span>Trade authorization</span><span class="tag off">OFF</span></div><div class="robot-state"><span>MT5 connection</span><span class="tag">NOT CONNECTED</span></div><div class="robot-state"><span>Auto execution</span><span class="tag off">LOCKED</span></div><p class="muted small">EA setup and demo execution remain deferred. No orders can be placed from this dashboard.</p></section>
+<section class="card wide"><div class="card-head"><h3>BACKEND CONNECTION</h3><span class="tag">API CONFIGURATION</span></div><label for="apiBase">FastAPI base URL</label><div class="api-row"><input id="apiBase" type="url" placeholder="https://your-backend-host"><div class="controls"><button class="btn" id="saveApi">SAVE URL</button><button class="btn primary" id="checkApi">TEST CONNECTION</button></div></div><pre class="response" id="apiMessage" style="margin-top:12px">No connection test performed.</pre></section>
+</div><footer class="footer">ARIA 2027 GOLD GUARDIAN • AI ANALYSIS ONLY • TRADING DISABLED BY DEFAULT</footer>
+</main><script src="assets/dashboard.js"></script>
+</body></html>
